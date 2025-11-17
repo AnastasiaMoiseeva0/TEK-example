@@ -1,0 +1,30 @@
+mixin match(props)
+    section.match&attributes(attributes)(data-component='match')
+        .match__container
+            +section-heading(props.heading).match__title
+            .match__icon-wrapper
+                +svg('tripple-arrow').match__arrow-icon
+                p.match__subtitle!= props.subtitle
+        div.match__vacancies
+            div.match__vacancies-wrapper
+                div.match__vacancy-stub
+                div.match__vacancy-empty
+                div.match__container#match-stub
+                    each item in dataJson.matchCard.example
+                        +match-card(item).match__vacancy.swiper-slide
+                div.match__vacancy-stub
+            .match__buttons
+                +button-rounded(props.notMatchBtn)#dislike.match__button(data-vk-click=props.notMatchBtn.vkMetrikaEvent)
+                each button in dataJson.febPage.match.buttonsMap
+                    +button-rounded(button).match__button.match__button_like(data-button-id=button.id data-ym-click=button.yaMetrikaEvent data-vk-click=button.vkMetrikaEvent)
+
+        +modal({id: dataJson.feedbackForms.applicationForm.modalId})
+            +modal-application-form(dataJson.feedbackForms.applicationForm)
+        +modal({id: dataJson.feedbackForms.applicationForm2.modalId})
+            +modal-application-form(dataJson.feedbackForms.applicationForm2)
+        +modal({id: dataJson.feedbackForms.applicationForm3.modalId})
+            +modal-application-form(dataJson.feedbackForms.applicationForm3)
+        +modal({id: dataJson.feedbackForms.applicationForm4.modalId})
+            +modal-application-form(dataJson.feedbackForms.applicationForm4)
+
+

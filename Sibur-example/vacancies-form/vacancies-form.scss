@@ -1,0 +1,248 @@
+.vacancies-form {
+    $root: &;
+    padding: 0 var(--offset-side);
+    position: relative;
+    z-index: 1;
+
+    @include smooth-offset(padding-top, [132, 132, 132], [199, 199, 199], [167, 167, 167], [204, 204, 204], 246);
+
+    .page-head {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+
+        @include smooth-offset(min-height, false, false, 320, 370, 520);
+
+        &__breadcrumb {
+            visibility: visible;
+            opacity: 1;
+
+            @include smooth-offset(gap, 7, 7, 8, 10, 10);
+            @include adaptiveHardValues(margin-top, 96, 146, 126, 151, 188);
+
+            .breadcrumb__item {
+                @include smooth-offset(gap, 7, 7, 8, 10, 10);
+            }
+        }
+    }
+
+    &__wrapper {
+        display: flex;
+        flex-wrap: wrap;
+
+        @include smooth-offset(margin-bottom, 20, 35, 25, 35, 40);
+        @include adaptiveHardValues(gap, 5, 10, 10, 16, 20);
+
+        @include media-breakpoint-down(md) {
+            position: relative;
+        }
+    }
+
+    .select {
+        border: none;
+        padding: 0;
+        width: fit-content;
+        display: none;
+        position: initial;
+
+        @include media-breakpoint-up(md) {
+            position: relative;
+        }
+
+        &:hover {
+            border: none;
+        }
+
+        .select__search-input ~ .select__list {
+            height: calc(100% - 15px);
+
+            @include media-breakpoint-up(fhd) {
+                height: calc(100% - vw(20, fhd));
+            }
+        }
+
+        &__body {
+            position: absolute;
+
+            @include adaptiveHardValues(border-radius, 15, 15, 15, 15, 20);
+            @include smooth-offset(margin-top, 20, 20, 20, 25, 30);
+            z-index: 30;
+
+            @include adaptiveHardValues(width, false, 295, 289, 335, 432);
+
+            @include media-breakpoint-up(md) {
+                right: 0;
+                left: auto;
+            }
+        }
+
+        &_opened &__body {
+            @include smooth-offset(max-height, 260, 310, 271, 310, 400);
+        }
+
+        &__list {
+            padding-top: 0;
+
+            @include smooth-offset(padding-left, 15, 25, 20, 25, 30);
+            @include smooth-offset(padding-right, 15, 25, 20, 25, 30);
+            @include smooth-offset(padding-bottom, 0, 10, 5, 10, 10);
+        }
+
+        &__list-item {
+            @extend .h6;
+
+            &:hover {
+                opacity: 0.6;
+            }
+
+            &_active {
+                color: var(--emerald);
+                opacity: 1;
+            }
+
+            &:not(:last-of-type) {
+                @include smooth-offset(padding-bottom, 15, 15, 15, 15, 20);
+            }
+        }
+
+        &__drop-title {
+            @extend .h1;
+            white-space: nowrap;
+
+            &:hover {
+                text-decoration: underline;
+                cursor: pointer;
+            }
+        }
+
+        &__drop-btn {
+
+            .spoiler-button {
+                margin-right: auto;
+            }
+        }
+
+        &_opened {
+
+            .select__drop-title {
+                opacity: 1;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__title {
+        position: relative;
+        z-index: 10;
+        color: var(--dark-blue);
+        max-width: 100%;
+        min-width: 335px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+
+        @include adaptiveHardValues(gap, 5, 10, 10, 16, 20);
+        @extend .h1;
+    }
+
+    &__top {
+        display: flex;
+        position: sticky;
+        z-index: 21;
+        transition: visibility $baseTransition, opacity $baseTransition;
+
+        @include smooth-offset(top, 30, 50, 45, 50, 60);
+        @include smooth-offset(margin-bottom, 60, 90, 85, 90, 120);
+        @include adaptiveHardValues(gap, 5, 8, 0, false, false, true);
+    }
+
+    &__open {
+        transition: background-color $baseTransition;
+
+        @include media-breakpoint-up(xl) {
+            display: none;
+        }
+
+        &._active {
+            background-color: var(--green);
+        }
+    }
+
+    &__bottom {
+        display: flex;
+
+        @include smooth-offset(gap, false, false, 10, 15, 40);
+    }
+
+    &__left {
+        flex-shrink: 0;
+        position: relative;
+
+        @include smooth-offset(width, false, false, 285, 320, 407);
+
+        .vacancies-filters__extra-inner {
+            @include media-breakpoint-up(xl) {
+                min-height: 65vh;
+            }
+        }
+    }
+
+    &__right {
+        flex-grow: 1;
+
+        @include media-breakpoint-up(xl) {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vacancies-result {
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--dark-blue-op-1);
+        }
+    }
+
+    &::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-color: var(--dark-blue-op-8);
+        opacity: 0;
+        visibility: hidden;
+        transition: visibility 0.5s, opacity 0.5s;
+        z-index: 3;
+    }
+
+    &._filters-opened {
+        @include media-breakpoint-down(xl) {
+            z-index: $z-index-mobile-filters;
+        }
+
+        &::before,
+        #{$root}__filters {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #{$root}__top {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+
+    &.loading {
+        #{$root}__right {
+            @include loader;
+        }
+
+        &.loader-bottom {
+            #{$root}__right {
+
+                &::after {
+                    top: initial;
+                    bottom: min(50%, #{vh(460)});
+                }
+            }
+        }
+    }
+}

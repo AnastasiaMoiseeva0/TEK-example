@@ -1,0 +1,664 @@
+@use '../../../app/scss/members' as *;
+
+.age-info {
+    $root: &;
+    @include smooth-offset(padding-top, 30, 50, 50, 49, 65, true);
+    @include smooth-offset(padding-bottom, 30, 50, 50, 49, 65, true);
+    @include smooth-offset(border-radius, 30, 40, 0, null, null);
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+
+    &__wrapper {
+        height: 100%;
+        position: relative;
+    }
+
+    &_purple-bg {
+        background: var(--purple);
+
+        .age-info__head {
+            @include smooth-offset(width, 126, 194, 194, 220, 290);
+        }
+    }
+
+    &_blue-bg {
+        background: var(--blue-2);
+
+        .age-info__head {
+            @include smooth-offset(width, 105, 150, 150, 162, 214);
+        }
+    }
+
+    &_orange-bg {
+        background: var(--orange-gradient);
+
+        .age-info__tile {
+            &_background-main {
+                @include media-breakpoint-up(md) {
+                    padding: 21px 0 41px;
+                }
+            }
+        }
+
+        .age-info__head {
+            @include smooth-offset(width, 152, 219, 219, 238, 313);
+        }
+    }
+
+    &__container {
+        position: relative;
+        height: 100%;
+        display: grid;
+        grid-template-areas:
+            'column'
+            'tiles'
+            'additional-column';
+        grid-template-columns: 1fr;
+        grid-template-rows: min-content 1fr min-content;
+
+        @include smooth-offset(padding-left, 20, 30, 60, 70, 90);
+        @include smooth-offset(padding-right, 20, 30, 60, 70, 90);
+
+        @include media-breakpoint-up(xl) {
+            grid-template-columns: min-content min-content;
+            grid-template-rows: 2fr 1fr;
+            grid-template-areas:
+                'column            tiles'
+                'additional-column tiles';
+            justify-content: space-between;
+        }
+    }
+
+    @include media-breakpoint-up(xl) {
+        &:not(#{$root}--products) {
+            #{$root} {
+                &__list {
+                    @include smooth-offset(margin-top, null, null, 40, 45, 60, true);
+                    @include smooth-offset(margin-bottom, null, null, 40, 45, 60, true);
+                }
+
+                &__tile {
+                    &_main {
+                        @include smooth-offset(min-height, null, null, 236, 273, 376, true);
+                    }
+
+                    &_secondary {
+                        @include smooth-offset(min-height, null, null, 236, 273, 376, true);
+                    }
+
+                    &_additional {
+                        @include smooth-offset(min-height, null, null, 236, 273, 376, true);
+                    }
+                }
+            }
+
+            @media (min-width: 1920px) and (max-height: 800px), (max-height: 650px) {
+                #{$root} {
+                    &__head {
+                        @include smooth-offset(margin-bottom, null, null, 20, 30, 40, true);
+                    }
+
+                    &__list {
+                        justify-content: flex-end;
+                        flex-grow: 1;
+                        @include smooth-offset(margin-bottom, null, null, 20, 20, 30, true);
+                        @include smooth-offset(margin-top, null, null, 20, 20, 30, true);
+                    }
+
+                    &__tiles-container {
+                        grid-template-rows: auto auto;
+                    }
+                }
+            }
+        }
+    }
+
+    &__head {
+        grid-area: head;
+        @include smooth-offset(margin-bottom, 30, 41, 61, 70, 90, true);
+        @include smooth-offset(height, 16, 23, 22, 25, 33);
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__background {
+        display: none;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        right: 0;
+        bottom: 0;
+
+        picture,
+        img {
+            display: block;
+            height: 100%;
+            width: 100%;
+            object-fit: contain;
+        }
+
+        @include media-breakpoint-up(xl) {
+            display: inherit;
+        }
+    }
+
+    &__tiles-container {
+        @include smooth-offset(margin-top, 0, 0, 41, 44, 57, true);
+        @include smooth-offset(gap, 10, 12, 12, 12, 15);
+        grid-area: tiles;
+        display: grid;
+        grid-template-areas:
+            'secondary-tile main-tile'
+            'secondary-tile additional-tile'
+            'bg             additional-tile';
+        grid-template-rows: vw(155, xs) vw(70, xs) vw(155, xs);
+        grid-template-columns: 1fr 1fr;
+
+        @include media-breakpoint-up(md) {
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: vw(260, md) vw(245, md);
+            grid-template-areas:
+                'bg main-tile main-tile'
+                'bg secondary-tile additional-tile';
+        }
+
+        @include media-breakpoint-up(xl) {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            grid-template-areas:
+                'main-tile main-tile'
+                'secondary-tile additional-tile';
+        }
+    }
+
+    &__bg-gradient {
+        display: none;
+
+        @include media-breakpoint-up(xl) {
+            display: inherit;
+            width: 100%;
+            height: fit-content;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            right: 0;
+
+            picture {
+                display: block;
+            }
+        }
+    }
+
+    &__bg {
+        grid-area: bg;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+
+        @include media-breakpoint-up(xl) {
+            display: none;
+        }
+    }
+
+    &__popup {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+
+        img {
+            display: block;
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        &-button {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            @include adaptive-hard-values(width, 46, 60, 46, 52, 70);
+            @include adaptive-hard-values(height, 46, 60, 46, 52, 70, true);
+            z-index: 15;
+
+            @include hover {
+                opacity: 0.5;
+            }
+
+            &:focus {
+                opacity: 0.5;
+                outline: none;
+            }
+        }
+
+        &-play {
+            width: 100%;
+            height: 100%;
+
+            #{$root}_purple-bg & {
+                fill: var(--purple);
+            }
+
+            #{$root}_blue-bg & {
+                fill: var(--blue-2);
+            }
+
+            #{$root}_orange-bg & {
+                fill: var(--orange);
+            }
+        }
+
+        &-bg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        &--ksilong {
+            background: var(--light-blue-gradient);
+        }
+
+        &--combo {
+            background: var(--orange-gradient);
+        }
+
+        &--kids {
+            background: var(--purple-gradient);
+        }
+    }
+
+    &__column {
+        display: flex;
+        flex-direction: column;
+        grid-area: column;
+    }
+
+    &__bottom-content {
+        grid-area: additional-column;
+        display: flex;
+        flex-direction: column;
+        @include adaptive-hard-values(gap, 30, null, 23, 10, 16);
+
+        @include media-breakpoint-up(md) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+
+    &__additional-list {
+        display: flex;
+        align-items: baseline;
+        flex-direction: row;
+
+        @include smooth-offset(margin-top, 20, 45, 0, 0, 0);
+        @include smooth-offset(margin-bottom, 0, 0, 0, 11, 15, true);
+
+        @include media-breakpoint-up(xl) {
+            flex-direction: column;
+            align-self: end;
+        }
+    }
+
+    &__button {
+        &.button[href] {
+            width: 100%;
+        }
+
+        @include media-breakpoint-up(md) {
+            align-self: flex-end;
+
+            &.button[href] {
+                width: fit-content;
+            }
+        }
+    }
+
+    &__title {
+        color: var(--white);
+        @include rem-adaptive-font(40, 50, 56, 62, 84);
+
+        @include smooth-offset(min-width, null, null, 350, 399, 532);
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        @include smooth-offset(margin-top, 30, 40, 82, 93, 114, true);
+        @include smooth-offset(margin-bottom, 30, 40, 82, 93, 114, true);
+
+        @include media-breakpoint-up(md) {
+            flex-direction: row;
+            column-gap: 23px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            flex-direction: column;
+            column-gap: 0;
+        }
+    }
+
+    &__items {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin: 0;
+        width: max-content;
+
+        &:not(:last-child) {
+            @include smooth-offset(margin-bottom, 15, 0, 15, 20, 30, true);
+        }
+    }
+
+    &__item {
+        @include smooth-offset(width, 28, 32, 38, 38, 52);
+        @include smooth-offset(height, 28, 32, 38, 38, 52);
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__description {
+        color: var(--white);
+        @include smooth-offset(padding-left, 10, 12, 12, 12, 15);
+        @include rem-adaptive-font(16, 18, 20, 20, 28);
+    }
+
+    &__additional-items {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin: 0;
+        @include smooth-offset(margin-right, 30, 15, 0, 0, 0);
+
+        &:not(:last-child) {
+            @include smooth-offset(margin-bottom, 0, 0, 15, 20, 30, true);
+        }
+    }
+
+    &__icon {
+        @include smooth-offset(width, 42, 42, 46, 46, 62);
+        @include smooth-offset(height, 42, 42, 46, 46, 62);
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        &_hidden_xs {
+            @include media-breakpoint-down(md) {
+                opacity: 0;
+            }
+        }
+    }
+
+    &__additional-container {
+        display: flex;
+        flex-direction: column;
+        @include smooth-offset(padding-left, 12, 12, 12, 15, 15);
+    }
+
+    &__additional-caption {
+        color: var(--white-text-transparent);
+    }
+
+    &__additional-text {
+        color: var(--white);
+    }
+
+    &__tile {
+        background: rgba(255, 255, 255, 0.1);
+        padding: var(--offset-9-w) var(--offset-9-w) var(--offset-9-w) var(--offset-9-w);
+        border-radius: 30px;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: 1fr max-content max-content;
+
+        &_main {
+            grid-area: main-tile;
+            width: 100%;
+            @include smooth-offset(min-height, 162, 250, 236, 273, 376);
+        }
+
+        &_secondary {
+            grid-area: secondary-tile;
+            @include smooth-offset(width, 162, 175, 166, 188, 250);
+            @include smooth-offset(min-height, 202, 250, 236, 273, 376);
+        }
+
+        &_additional {
+            grid-area: additional-tile;
+            @include smooth-offset(width, 162, 167, 166, 185, 250);
+            @include smooth-offset(min-height, 202, 250, 236, 273, 376);
+        }
+
+        &-caption {
+            position: relative;
+            color: var(--white-text-transparent);
+        }
+
+        &-text {
+            position: relative;
+            color: var(--white);
+        }
+
+        &_background-main {
+            bottom: 0;
+            display: flex;
+            right: 0;
+            position: absolute;
+            width: 100%;
+
+            img {
+                width: 100% !important;
+                height: 100%;
+                object-fit: fill;
+            }
+
+            @include media-breakpoint-up(md) {
+                padding: 41px 0;
+            }
+
+            @include media-breakpoint-up(xl) {
+                display: none;
+            }
+        }
+
+        &_background {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            object-fit: cover;
+            display: flex;
+            justify-content: flex-end;
+            position: absolute;
+            width: 100%;
+
+            img {
+                width: fit-content;
+                object-fit: fill;
+            }
+        }
+
+        #{$root}__icon {
+            @include smooth-offset(width, 32, 42, 46, 46, 62);
+            @include smooth-offset(height, 32, 42, 46, 46, 62);
+        }
+    }
+
+    &--products {
+        @include smooth-offset(border-top-left-radius, 0, 0, 0, 0, 0);
+        @include smooth-offset(border-top-right-radius, 0, 0, 0, 0, 0);
+        @include smooth-offset(padding-top, 94, 126, 142, 150, 150);
+
+        @include smooth-offset(min-height, null, 820, 780, 900, 1080);
+
+        .age-info__list {
+            display: none;
+        }
+
+        .age-info__link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 11.25px;
+            color: var(--white);
+            z-index: 9;
+            @include smooth-offset(margin-bottom, 30, 30, 40, 45, 60);
+            @include adaptive-hard-values(gap, 11.25, 11.25, 11.25, 11.25, 15);
+
+            &-text {
+                @include rem-adaptive-font(12, 14, 14, 14, 18);
+            }
+
+            @include hover {
+                opacity: 0.5;
+            }
+
+            &:focus {
+                opacity: 0.5;
+                outline: none;
+            }
+
+            &-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: var(--white);
+                border-radius: 8px;
+                @include adaptive-hard-values(width, 27, 27, 27, 27, 36);
+                @include adaptive-hard-values(height, 27, 27, 27, 27, 36, true);
+
+                svg {
+                    color: #619fd7;
+                    transform: rotate(-180deg);
+                    @include smooth-offset(width, 12, 12, 12, 12, 18);
+                    @include smooth-offset(height, 12, 12, 12, 12, 18);
+                }
+            }
+        }
+
+        .age-info__column {
+            @include media-breakpoint-up(md) {
+                justify-content: flex-start;
+            }
+        }
+
+        .age-info__tiles {
+            &_main {
+                min-height: 250px !important;
+
+                @include smooth-offset(height, 155, 250, 270, 266, 355);
+
+                .age-info__icon {
+                    @include smooth-offset(width, 32, 37, 37, 46, 62);
+                    @include smooth-offset(height, 32, 37, 37, 46, 62);
+                }
+            }
+
+            &_secondary {
+                @include smooth-offset(width, 162, 175, 166, 188, 250);
+                @include smooth-offset(height, 202, 250, 236, 273, 376);
+            }
+
+            &_additional {
+                grid-area: additional-tile;
+                @include smooth-offset(width, 162, 167, 166, 185, 250);
+                @include smooth-offset(min-height, 202, 250, 236, 273, 376);
+            }
+
+            &-container {
+                @include smooth-offset(min-height, 202, 250, 236, 273, 376);
+
+                @media screen and (max-height: 425px) {
+                    @include smooth-offset(margin-top, null, 200, null, null, null);
+                }
+
+                @include media-breakpoint-range(md, xl) {
+                    grid-template-areas: 'main-tile secondary-tile additional-tile';
+                    grid-template-rows: 30dvh;
+                    @include smooth-offset(margin-top, null, 287, null, null, null);
+                    grid-row: 1rem;
+                }
+            }
+        }
+
+        .age-info__title {
+            @include smooth-offset(margin-bottom, 40, 30, 40, 45, 60);
+            @include media-breakpoint-range(md, xl) {
+                max-width: 470px;
+            }
+        }
+
+        .age-info__bg {
+            display: block;
+            @include smooth-offset(bottom, null, 400, null, null, null, true);
+            @include smooth-offset(width, null, 264, 212, 203, 275);
+            @include smooth-offset(border-radius, null, 16.5, 15, 15, 20);
+            @include adaptive-hard-values(height, null, 160, 138, 132, 178, true);
+
+            @include media-breakpoint-up(xl) {
+                bottom: 15%;
+            }
+
+            @include media-breakpoint-range(md, xl) {
+                top: 40% !important;
+            }
+
+            @include media-breakpoint-up(md) {
+                transform: translateY(-50%);
+                position: absolute;
+                top: 60%;
+                @include smooth-offset(left, null, 30, 60, 70, 90);
+
+                img {
+                    height: 100%;
+                }
+            }
+        }
+
+        .age-info__background {
+            @include media-breakpoint-range(md, xl) {
+                display: block;
+                width: 400px;
+                @include smooth-offset(height, null, 500, null, null, null, true);
+                right: 45px;
+                top: 30%;
+                transform: translateY(-50%);
+                left: auto;
+                bottom: auto;
+            }
+
+            @media screen and (max-height: 425px) {
+                img {
+                    @include smooth-offset(height, 202, 250, 236, 273, 376);
+                }
+            }
+        }
+
+        @include media-breakpoint-up(xl) {
+            .age-info__background {
+                picture,
+                img {
+                    height: auto;
+                }
+            }
+        }
+    }
+}

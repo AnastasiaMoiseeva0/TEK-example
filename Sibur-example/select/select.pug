@@ -1,0 +1,38 @@
+mixin select(props)
+    .select&attributes(attributes)(
+        data-name= props.name || null
+        id= props.id || null
+        data-has-bond=props.hasBond || null
+        data-bind-id=props.bindId || null
+        class={'select_has-search':  !!props.search}
+    )
+        +hint(
+            id= props.id ? `${props.id}-hint` : null
+        ).select__hint
+
+        button.select__drop-btn
+            span.select__drop-title!=props.selectTitle
+            +spoiler-button().select__drop-icon
+        .select__body
+            if props.search
+                +input(props.search).select__search-input
+            ul.select__list
+                each option in props.options
+                    li.select__list-item(class={'select__list-item_active': option.active})
+                        button.select__option-btn(
+                            data-option-id=option.optionId
+                            data-redirect-id=option.redirectId || null
+                            )!=option.optionTitle
+                .select__stub
+                    if props.stub
+                        p.select__stub-text!= props.stub
+                    if props.stubSubtext
+                        p.select__stub-subtext!= props.stubSubtext
+                if props.userInput
+                    .select__user-input_wrap
+                        +input(props.userInput).select__user-input
+                        +button-rounded({ type: 'green', text: 'Применить', disabled: true }).select__user-input_button
+
+
+
+

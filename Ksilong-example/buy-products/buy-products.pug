@@ -1,0 +1,14 @@
+mixin buy-products(props)
+    .buy-products&attributes(attributes)(data-component="buy-products")
+        .buy-products__header-wrapper
+            p.buy-products__button-text.button-1-alt!=props.title
+            .buy-products__close-icon
+                +svg(props.closeIcon)
+        nav.buy-products__nav
+            ul.buy-products__links
+                each item in props.links
+                    li.buy-products__nav-link
+                        a(href=item.href).buy-products__nav-item
+                            +picture(item.ksilongImg.picture).buy-products__img
+                            .buy-products__link.button-1!=item.text
+                            +svg(item.icon).buy-products__arrow-icon

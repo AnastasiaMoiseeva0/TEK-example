@@ -1,0 +1,11 @@
+mixin map(props)
+    .map&attributes(attributes)(data-component="map")
+        each item in props
+            .map__pin(data-pin-coords=JSON.stringify({
+                coords: item.coords,
+                modal: item.modal && item.modal.id
+            }))
+            if item.modal && item.modal.id
+                +modal(item.modal)
+                    +modal-company-info(item.modal)
+        .map__yandex-map

@@ -1,0 +1,5 @@
+mixin by-age(props)
+    section.by-age(data-component='by-age')&attributes(attributes)
+        +age-info(props.kidsInfo).by-age__info.by-age__info_kids
+        +age-info(props.teensInfo).by-age__info.by-age__info_teens
+        +age-info(props.adultInfo).by-age__info.by-age__info_adult

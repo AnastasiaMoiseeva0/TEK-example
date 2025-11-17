@@ -1,0 +1,47 @@
+@use '../../../app/scss/members' as *;
+
+.by-age {
+    $root: &;
+    position: relative;
+    overflow: visible;
+    width: 100vw;
+    height: 300vh;
+
+    @include media-breakpoint-down(xl) {
+        height: auto;
+    }
+
+    &__info {
+        @include media-breakpoint-down(xl) {
+            min-height: calc(9 / 16 * 100vw);
+        }
+
+        @include media-breakpoint-up(xl) {
+            height: 100vh;
+            position: absolute;
+        }
+
+        &_kids {
+            z-index: 1;
+
+            @include media-breakpoint-up(xl) {
+                clip-path: inset(3.5% 33% 3.5% round 360px);
+            }
+        }
+
+        &_teens {
+            z-index: 2;
+        }
+
+        &_adult {
+            z-index: 3;
+        }
+
+        &_teens,
+        &_adult {
+            @include media-breakpoint-up(xl) {
+                clip-path: polygon(50% 0%, 50% 100%, 50% 100%, 50% 0%);
+            }
+        }
+    }
+}

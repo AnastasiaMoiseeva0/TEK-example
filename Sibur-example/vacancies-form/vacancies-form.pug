@@ -1,0 +1,26 @@
+mixin vacancies-form(props)
+    form.vacancies-form&attributes(attributes)(data-component='vacancies-form')(
+        action= props.action
+        method='POST'
+        id = props.id
+        novalidate
+        accept-charset='UTF-8'
+        data-ym-form-success=props.yaMetrika
+    )
+        +page-head(dataJson.listing.pageHead.identityType)
+        .vacancies-form__wrapper
+            h1.vacancies-form__title(data-animate-split-text)(data-title-to-replace!=dataJson.listing.form.cityFilter.selectTitle)
+                != props.title + ' '
+                != dataJson.listing.form.cityFilter.selectTitle
+            if dataJson.listing.form.cityFilter
+                +select(dataJson.listing.form.cityFilter).vacancies-form__select
+        .vacancies-form__top(data-animate-opacity)
+            +vacancies-search(props.search).vacancies-form__search
+            +filter-button.vacancies-form__open.filter-button_outlined
+        .vacancies-form__bottom
+            .vacancies-form__left(data-animate-opacity)
+                +vacancies-filters(props.filters).vacancies-form__filters
+            .vacancies-form__right
+                +vacancies-result.vacancies-form__result.vacancies-result_list
+                +dynamic-tags.vacancies-filters__tags
+                +vacancies-list(props.list).vacancies-form__list.vacancies-form__container

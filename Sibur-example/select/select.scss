@@ -1,0 +1,226 @@
+.select {
+    $root: &;
+    position: relative;
+    background-color: var(--white);
+    padding: var(--select-pd);
+    border: 1px solid transparent;
+    border-radius: $spacing-15;
+    transition: border-color $baseTransition;
+
+    @extend .text1;
+    @include smooth-offset(width, 200, 340, 275, 310, 427);
+
+    @include media-breakpoint-up(fhd) {
+        border-radius: vw(20);
+        border-width: vw(1);
+    }
+
+    &__drop-title {
+        color: var(--dark-blue);
+        transition: opacity $baseTransition;
+        text-align: left;
+    }
+
+    &__drop-btn {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        font-size: inherit;
+        gap: $spacing-20;
+        color: inherit;
+    }
+
+    &__drop-icon {
+        background-color: var(--dark-blue-op-05);
+
+        @include hoverParent(#{$root}) {
+            background-color: var(--dark-blue);
+        }
+
+        @include hoverParent(#{$root}_opened) {
+            background-color: var(--orange);
+        }
+
+        svg {
+            stroke: var(--dark-blue);
+
+            @include hoverParent(#{$root}) {
+                stroke: var(--white);
+            }
+        }
+    }
+
+    @include hover {
+        border-color: var(--input-border-color);
+    }
+
+    &__search-input {
+        border: 1px solid var(--input-border-color);
+
+        @include adaptiveHardValues(border-radius, 12, 13, 13, 15, 20);
+        @include adaptiveHardValues(margin, 15, 25, 20, 25, 30);
+
+        .input__input {
+            padding: var(--search-pd);
+
+            &:focus-visible {
+                box-shadow: none;
+            }
+        }
+    }
+
+    &__body {
+        position: absolute;
+        left: -1px;
+        right: -1px;
+        top: 100%;
+        height: 0;
+        overflow: hidden;
+        transition: height $baseTransition, background-color $baseTransition;
+        z-index: 3;
+        border-radius: 0 0 $spacing-15 $spacing-15;
+
+        @include smooth-offset-vh(max-height, 350, 350, 330, 420, 420);
+    }
+
+    &__list {
+        font-size: inherit;
+        padding: 0 rem(20);
+        overflow-x: clip !important;
+        overflow-y: auto !important;
+        overscroll-behavior-y: none;
+        max-height: 100%;
+
+        @extend .custom-styled-scrollbar;
+
+        @include media-breakpoint-up(xl) {
+            padding: 0 rem(25);
+        }
+
+        @include media-breakpoint-up(fhd) {
+            padding: 0 vw(30);
+        }
+
+        @include smooth-offset(padding-top, 20, 23, 25, 25, 30);
+        @include smooth-offset(padding-bottom, 20, 23, 25, 25, 30);
+    }
+
+    &__list-item {
+
+        &:not(:last-of-type) {
+            padding-bottom: rem(16);
+
+            @include media-breakpoint-up(md) {
+                padding-bottom: rem(20);
+            }
+
+            @include media-breakpoint-up(fhd) {
+                padding-bottom: vw(20);
+            }
+        }
+
+        &_active {
+            color: var(--form-accent);
+            opacity: 0.8;
+        }
+    }
+
+    &__option-btn {
+        font-size: inherit;
+        width: 100%;
+        text-align: left;
+        color: transparent;
+        transition: color 0.3s ease;
+    }
+
+    &_opened {
+        border-color: var(--input-border-color);
+        border-radius: $spacing-15 $spacing-15 0 0;
+
+        @include media-breakpoint-up(fhd) {
+            border-radius: vw(20) vw(20) 0 0;
+        }
+
+        #{$root}__drop-title {
+            opacity: 0.5;
+        }
+
+        #{$root}__body {
+            border: 1px solid var(--input-border-color);
+            background-color: inherit;
+
+            @include media-breakpoint-up(fhd) {
+                border-radius: 0 0 vw(20) vw(20);
+            }
+        }
+
+        #{$root}__option-btn {
+            color: inherit;
+
+            @include hover {
+                color: var(--form-accent);
+            }
+        }
+
+        #{$root}__drop-icon {
+            background-color: var(--orange);
+
+            svg {
+                stroke: var(--white);
+            }
+        }
+    }
+
+    &_has-search {
+        #{$root}__body {
+            display: grid;
+            grid-template-rows: max-content 1fr;
+        }
+    }
+
+    &__stub {
+        display: none;
+        flex-direction: column;
+        text-align: center;
+
+        @include adaptiveHardValues(margin-top, 57, 51, 62, 48, 62);
+
+        &-text {
+            @extend .h6;
+        }
+
+        &-subtext {
+            @extend .text2;
+            opacity: 0.6;
+
+            @include adaptiveHardValues(padding-top, 10, 10, 10, 15, 20);
+        }
+    }
+
+    &__user-input {
+        flex-grow: 1;
+
+        &_wrap {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--emerald);
+
+            @include smooth-offset(margin-top, 15, 25, 20, 25, 30);
+        }
+
+        .input__input {
+            border-radius: 0;
+            padding: #{vw(14)} 0;
+            color: var(--orange);
+            box-shadow: none !important;
+
+            &::placeholder {
+                opacity: 0.5;
+                color: var(--dark-blue-op-5);
+            }
+        }
+    }
+}

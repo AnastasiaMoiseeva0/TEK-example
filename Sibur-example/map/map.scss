@@ -1,0 +1,81 @@
+.map {
+    $root: &;
+    position: relative;
+    color: var(--dark-blue);
+    margin: var(--section-bottom-pd-3) var(--offset-side);
+    overflow: hidden;
+
+    @include smooth-offset(width, 327, 716, 1166, 1328, 1768);
+    @include smooth-offset(height, 600, 500, 548, 624, 820);
+
+    &__yandex-map {
+        width: 100%;
+        height: 100%;
+    }
+
+    &__pin-round {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        transform: translate(-10%, -50%);
+        position: relative;
+        border-radius: 50%;
+        background-color: var(--emerald);
+
+        @include adaptiveHardValues(width, 20, false, 18, 20, 30);
+        @include adaptiveHardValues(height, 20, false, 18, 20, 30);
+
+        &:hover {
+            background-color: var(--orange);
+        }
+    }
+
+    ._with-length {
+        @include adaptiveHardValues(width, 40, false, 36, 40, 53);
+        @include adaptiveHardValues(height, 40, false, 36, 40, 53);
+    }
+
+    &__pin-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--white);
+    }
+
+    .ymaps3x0--map-container {
+        @include adaptiveHardValues(border-radius, 20, false, false, 22, 30);
+    }
+
+    .modal {
+        position: absolute;
+        left: auto;
+
+        @include smooth-offset(max-width, null, null, 480, 543, 725);
+        border-radius: 20px;
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.5s ease !important;
+
+        @include media-breakpoint-up(xl) {
+            border-radius: 0;
+        }
+
+        &::before {
+            background-color: var(--white) !important;
+        }
+
+        &__content,
+        &__scroll-container {
+            height: 100%;
+        }
+
+        &.show {
+            left: auto;
+            transform: translateX(0);
+            opacity: 1;
+            z-index: 1;
+        }
+    }
+}

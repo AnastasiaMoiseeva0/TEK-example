@@ -1,0 +1,67 @@
+mixin age-info(props, products)
+    .age-info(data-component='age-info')&attributes(attributes)(
+            class= props.isPurpleBg ? 'age-info_purple-bg' : ''
+            class= props.isBlueBg ? 'age-info_blue-bg' : ''
+            class= props.isOrangeBg ? 'age-info_orange-bg' : ''
+        )
+        .age-info__bg-gradient
+            +picture(props.gradient.picture)
+        .age-info__wrapper
+            .age-info__background
+                +picture(props.bg.picture)
+            .age-info__container
+                .age-info__column
+                    .age-info__head
+                        if(products)
+                            a.age-info__link(href=dataJson.byAge.link.href)
+                                span.age-info__link-icon
+                                    +svg(dataJson.byAge.link.icon)
+                                span.age-info__link-text.button-2=dataJson.byAge.link.text
+                        else
+                            +svg(props.head.icon)
+                    h1.age-info__title.h3(data-add-opacity='')!= props.title
+                    ul.age-info__list(data-add-opacity='')
+                        each item in props.description
+                            li.age-info__items
+                                span.age-info__item
+                                    +svg(item.icon)
+                                span.age-info__description.text-2!=item.text
+                .age-info__bottom-content
+                    ul.age-info__additional-list(data-add-opacity='')
+                        each item in props.additionalInfo
+                            li.age-info__additional-items
+                                span.age-info__icon
+                                    +svg(item.icon)
+                                .age-info__additional-container
+                                    span.age-info__additional-caption.text-4-regular!=item.caption
+                                    span.age-info__additional-text.text-2-bold!=item.text
+                    if (props.button)
+                        +sections-button(props.button).age-info__button
+                .age-info__tiles-container(data-add-opacity='')
+                    .age-info__tile.age-info__bg
+                        if(products)
+                            div(class =`age-info__popup age-info__popup--${products}` data-modal = products)
+                                +picture(props.bg.picture, true)
+                                button.age-info__popup-button
+                                    +svg('products-play').age-info__popup-play
+                                +svg(`products-${products}-popup-bg`).age-info__popup-bg
+                        else
+                            +picture(props.bg.picture).age-info__tile_background.age-info__tile_background-main
+                    .age-info__tile.age-info__tile_main
+                        .age-info__icon.age-info__icon_hidden_xs
+                            +svg(props.tiles.tile1.icon)
+                        if props.tiles.tile1.bg
+                            +picture(props.tiles.tile1.bg.picture).age-info__tile_background
+                        p.age-info__tile-caption.text-4-regular!=props.tiles.tile1.caption
+                        p.age-info__tile-text.h3-alt!=props.tiles.tile1.text
+                    .age-info__tile.age-info__tile_secondary
+                        .age-info__icon
+                            +svg(props.tiles.tile2.icon)
+                        p.age-info__tile-caption.text-4-regular!=props.tiles.tile2.caption
+                        p.age-info__tile-text.text-1-bold #[span!=props.tiles.tile2.text] #[span.text-5!='/доза']
+                        p.age-info__tile-text.text-1-bold #[span!=props.tiles.tile2.text2] #[span.text-5!='/доза']
+                    .age-info__tile.age-info__tile_additional
+                        .age-info__icon
+                            +svg(props.tiles.tile3.icon)
+                        p.age-info__tile-text.text-2-bold!=props.tiles.tile3.text
+                        p.age-info__tile-caption.text-4-regular!=props.tiles.tile3.caption
